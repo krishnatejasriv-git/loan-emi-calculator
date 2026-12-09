@@ -1,42 +1,100 @@
 # Loan EMI Calculator
 
-A small, responsive loan EMI calculator built with **HTML, CSS and vanilla JavaScript**. React was optional in the task, so this implementation uses plain JavaScript to keep the component lightweight and easy to test.
+A simple and responsive Loan EMI Calculator built using **HTML, CSS, and JavaScript**. This project calculates the monthly EMI, total interest payable, and total repayment amount based on the loan details entered by the user.
 
-## Run locally
-1. Download or clone this project.
-2. Open `index.html` in a modern browser.
-3. Enter the loan amount, annual interest rate and tenure in months.
-4. Select **Calculate EMI** to see the monthly EMI, total interest and total repayment.
+The application uses vanilla JavaScript without any external libraries or frameworks.
 
-No build tools or dependencies are required.
+## Features
 
-## Calculation
-For a monthly reducing-balance loan:
+- Calculate monthly loan EMI.
+- Calculate total interest payable.
+- Calculate total repayment amount.
+- Support for 0% interest rate.
+- Input validation for loan amount, interest rate, and tenure.
+- Display validation messages for invalid inputs.
+- Responsive design for desktop and mobile screens.
+- Reset functionality to restore the default values.
 
-- Monthly rate `r = annual interest rate / 12 / 100`
-- `EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)`
-- `P` is the principal and `n` is the tenure in months.
-- At 0% interest, EMI is `P / n`.
+## Technologies Used
 
-The figures are estimates. Lender fees, rounding rules and repayment schedules may change the final amount.
+- **HTML5** – Structure of the application.
+- **CSS3** – Styling and responsive layout.
+- **JavaScript** – EMI calculation, input validation, and dynamic result display.
 
-## Validation
-- Loan amount: required, numeric, from ₹1 to ₹1,000,000,000.
-- Annual interest rate: required, numeric, from 0% to 100%.
-- Tenure: required, whole number from 1 to 600 months.
-- Invalid fields show an inline message and prevent calculation.
+## Project Structure
 
-## QA test ideas
-1. Valid default values calculate and display all four result values.
-2. Empty each field individually and verify its required-field message.
-3. Enter zero/negative/out-of-range amount and verify validation.
-4. Enter a negative or greater-than-100 interest rate and verify validation.
-5. Enter tenure as 0, 601, or a decimal and verify validation.
-6. Enter 0% interest and verify EMI equals principal divided by months.
-7. Verify total repayment equals EMI × tenure (subject to displayed rounding), and total interest equals total repayment minus principal.
-8. Reset the form and verify the sample values and outputs return.
-9. Verify layout and keyboard focus on desktop and mobile-sized screens.
+```text
+loan-emi-calculator/
+│
+├── index.html    # Application structure
+├── style.css     # Styling and responsive design
+├── script.js     # EMI calculation and validation logic
+└── README.md     # Project documentation
+```
 
-## Project structure
-- `index.html` — markup, styling and calculator logic.
-- `README.md` — setup, formula, validation and QA scenarios.
+## How to Run the Project
+
+1. Clone or download this repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` in a web browser.
+4. Enter the loan amount, annual interest rate, and loan tenure in months.
+5. Click **Calculate EMI** to view the results.
+
+No additional installations, dependencies, or build tools are required.
+
+## EMI Calculation Formula
+
+The calculator uses the reducing-balance EMI formula:
+
+**EMI = P × r × (1 + r)ⁿ / ((1 + r)ⁿ − 1)**
+
+Where:
+
+- **P** = Principal loan amount
+- **r** = Monthly interest rate (Annual interest rate / 12 / 100)
+- **n** = Loan tenure in months
+
+For a 0% interest rate:
+
+**EMI = Principal Loan Amount / Loan Tenure**
+
+The calculated results are:
+- Monthly EMI
+- Total Interest = Total Repayment − Principal
+- Total Repayment = EMI × Loan Tenure
+
+*Note: The displayed values are estimates. Actual repayment amounts may vary depending on lender charges, rounding rules, and repayment schedules.*
+
+## Input Validation
+
+The application validates the following inputs:
+
+| Input | Validation |
+|---|---|
+| Loan Amount | Must be a valid positive number |
+| Annual Interest Rate | Must be between 0% and 100% |
+| Loan Tenure | Must be a whole number between 1 and 600 months |
+
+Invalid inputs display an error message and prevent the calculation.
+
+## QA Test Scenarios
+
+The following scenarios can be used to test the application:
+
+1. Verify EMI calculation with valid loan details.
+2. Verify calculation when the interest rate is 0%.
+3. Verify validation for an empty loan amount.
+4. Verify validation for zero or negative loan amounts.
+5. Verify validation for negative interest rates.
+6. Verify validation for interest rates above 100%.
+7. Verify validation for tenure below 1 month.
+8. Verify validation for tenure above 600 months.
+9. Verify that decimal values are not accepted for tenure.
+10. Verify that total repayment equals EMI multiplied by tenure, subject to rounding.
+11. Verify that total interest equals total repayment minus principal.
+12. Verify that the reset functionality restores the default values.
+13. Verify the application's layout on desktop and mobile screens.
+
+## Author
+
+Developed as a sample project to demonstrate basic frontend development and functional testing concepts.
